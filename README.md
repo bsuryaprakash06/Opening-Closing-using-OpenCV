@@ -23,6 +23,57 @@ Morphological transformations modify binary imagery based on shape and neighborh
      $$\text{Closing}(A, B) = (A \oplus B) \ominus B$$
    - **Application**: Executed via `cv2.morphologyEx(black_noise_img, cv2.MORPH_CLOSE, kernel)`. The initial dilation bridges small internal gaps and covers dark holes inside the foreground, while the subsequent erosion restores the outer boundaries to their original scale.
 
+## Operation Comparison
+
+| Operation | OpenCV Flag | Sequence | Target Noise |
+| :--- | :--- | :--- | :--- |
+| **Opening** | `cv2.MORPH_OPEN` | Erosion followed by Dilation | Background salt noise (isolated bright speckles) |
+| **Closing** | `cv2.MORPH_CLOSE` | Dilation followed by Erosion | Foreground pepper noise (internal dark holes) |
+
+## Project Structure
+
+```text
+Opening-Closing-using-OpenCV/
+├── src/
+│   ├── __init__.py
+│   ├── morphology.py                     # Opening, closing, noise simulation, and kernels
+│   └── cli.py                            # Command-line runner for morphological filtering
+├── tests/
+│   ├── __init__.py
+│   └── test_morphology.py                # Unit tests for opening, closing, and CLI
+├── Opening-Closing-using-OpenCV.ipynb    # Original exploratory notebook
+├── pytest.ini
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+## Setup and Usage
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run morphological opening and closing with automatic salt/pepper noise simulation on the synthetic text canvas:
+
+```bash
+python -m src.cli --op both --noise auto --seed 42 --kernel-size 5 --output-dir output
+```
+
+Run closing on a custom image without synthetic noise injection:
+
+```bash
+python -m src.cli --input path/to/image.png --op close --noise none --shape cross --output-dir output
+```
+
+## Running Tests
+
+```bash
+python -m pytest -v
+```
+
 ## Results
 The experiment outputs are rendered inline within `Opening-Closing-using-OpenCV.ipynb` using Matplotlib grayscale figures:
 
@@ -38,3 +89,7 @@ The experiment outputs are rendered inline within `Opening-Closing-using-OpenCV.
 - OpenCV Documentation: [Morphological Transformations](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html)
 - Gonzalez, R. C., & Woods, R. E., *Digital Image Processing*, 4th Edition, Pearson.
 - Haralick, R. M., Sternberg, S. R., & Zhuang, X. (1987). "Image Analysis Using Mathematical Morphology." *IEEE Transactions on Pattern Analysis and Machine Intelligence*, PAMI-9(4), 532-550.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
