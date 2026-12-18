@@ -13,6 +13,12 @@ ENV/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
+# Testing & outputs
+.pytest_cache/
+.coverage
+htmlcov/
+output/
+
 # IDE
 .idea/
 .vscode/
